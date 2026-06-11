@@ -1,6 +1,6 @@
 from fastapi import APIRouter   
 from models import Calculator
-import services
+from services import service
 
 router=APIRouter()
 
@@ -10,16 +10,16 @@ def home():
 
 @router.post("/add")
 def addition(calc:Calculator):
-    return services.add(calc)                
+    return service.add(calc)                
 
 @router.post("/sub")
 def subtraction(calc:Calculator):
-    return services.sub(calc)
+    return service.sub(calc)
 
 @router.post("/mul")
 def multiplication(calc:Calculator):
-    return services.mul(calc)
+    return service.mul(calc)
 
 @router.post("/div")
 def division(calc:Calculator):
-    return services.div(calc)
+    return service.div(calc)
